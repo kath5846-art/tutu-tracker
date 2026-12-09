@@ -938,6 +938,64 @@
     color: #6A4550;
     margin-bottom: 10px;
   }
+  .vet-section-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+  .vet-section-head .vet-section-title { margin-bottom: 0; min-width: 0; }
+  /* Same pill as .vet-toggle, on the card's beige so it stays visible. The file
+     input covers the pill so iPhone Safari gets a real tap (display:none inputs
+     often refuse to open the camera). */
+  .vet-scan-btn {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    flex: 0 0 auto;
+    max-width: 100%;
+    margin: 0;
+    padding: 8px 14px;
+    border-radius: 999px;
+    border: 1px solid var(--line);
+    background: var(--bg);
+    color: var(--text);
+    font-family: inherit;
+    font-size: 0.875rem;
+    line-height: 1.3;
+    white-space: nowrap;
+    cursor: pointer;
+    box-shadow: var(--shadow);
+  }
+  .vet-scan-btn:active { transform: scale(0.985); }
+  .vet-scan-btn.is-busy {
+    opacity: 0.6;
+    pointer-events: none;
+  }
+  .vet-scan-btn input[type="file"] {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    opacity: 0;
+    cursor: pointer;
+    /* 16px keeps iPhone Safari from zooming the page when the picker opens. */
+    font-size: 16px;
+  }
+  .vet-scan-hint {
+    font-size: 0.75rem;
+    line-height: 1.45;
+    color: var(--text-soft);
+    margin: -2px 0 10px;
+  }
+  .vet-scan-hint[hidden] { display: none !important; }
+  .vet-scan-hint.is-error { color: var(--text); }
   .vet-section .form-group { margin-bottom: 12px; }
   .vet-section .form-group label { font-size: 0.8125rem; }
   .vet-pair {
@@ -1999,6 +2057,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false" width="0" height="0" style="position:absolute">
   <symbol id="ph-rabbit-fill" viewBox="0 0 256 256"><path fill="currentColor" d="M199.28,149.8A71.58,71.58,0,0,0,193,129c19-37.94,30.45-88.28,17.34-110A22,22,0,0,0,190.94,8c-14.12,0-26,11.89-36.44,36.36-6.22,14.62-10.85,31.32-14,44.74a71.8,71.8,0,0,0-25,0c-3.13-13.42-7.76-30.12-14-44.74C91.1,19.89,79.18,8,65.06,8A22,22,0,0,0,45.64,19.08C32.53,40.76,44,91.1,63,129a71.58,71.58,0,0,0-6.26,20.76A52,52,0,1,0,128,225.52l-21.12-19.37a8,8,0,1,1,10.24-12.3L128,202.9l10.88-9.05a8,8,0,0,1,10.24,12.3L128,225.52a52,52,0,1,0,71.28-75.72Zm-126-36.53A218.45,218.45,0,0,1,58.4,67.08c-3.49-18.13-3.15-33,.93-39.72A6,6,0,0,1,65.06,24c6.61,0,14.52,9.7,21.72,26.62,5.93,13.94,10.35,30.12,13.33,43a71.72,71.72,0,0,0-26.88,19.64ZM100,176a12,12,0,1,1,12-12A12,12,0,0,1,100,176Zm56,0a12,12,0,1,1,12-12A12,12,0,0,1,156,176Zm20.55-69.17a71.89,71.89,0,0,0-20.66-13.2c3-12.89,7.4-29.07,13.33-43C176.42,33.7,184.33,24,190.94,24a6,6,0,0,1,5.73,3.36c4.08,6.74,4.42,21.59.93,39.72a218.45,218.45,0,0,1-14.83,46.19A72.6,72.6,0,0,0,176.55,106.83Z"/></symbol>
   <symbol id="ph-camera-fill" viewBox="0 0 256 256"><path fill="currentColor" d="M208,56H180.28L166.65,35.56A8,8,0,0,0,160,32H96a8,8,0,0,0-6.65,3.56L75.71,56H48A24,24,0,0,0,24,80V192a24,24,0,0,0,24,24H208a24,24,0,0,0,24-24V80A24,24,0,0,0,208,56Zm-44,76a36,36,0,1,1-36-36A36,36,0,0,1,164,132Z"/></symbol>
+  <symbol id="ph-receipt-fill" viewBox="0 0 256 256"><path fill="currentColor" d="M216,40H40A16,16,0,0,0,24,56V208a8,8,0,0,0,11.58,7.15L64,200.94l28.42,14.21a8,8,0,0,0,7.16,0L128,200.94l28.42,14.21a8,8,0,0,0,7.16,0L192,200.94l28.42,14.21A8,8,0,0,0,232,208V56A16,16,0,0,0,216,40ZM176,144H80a8,8,0,0,1,0-16h96a8,8,0,0,1,0,16Zm0-32H80a8,8,0,0,1,0-16h96a8,8,0,0,1,0,16Z"/></symbol>
   <symbol id="ph-house-fill" viewBox="0 0 256 256"><path fill="currentColor" d="M224,120v96a8,8,0,0,1-8,8H160a8,8,0,0,1-8-8V164a4,4,0,0,0-4-4H108a4,4,0,0,0-4,4v52a8,8,0,0,1-8,8H40a8,8,0,0,1-8-8V120a16,16,0,0,1,4.69-11.31l80-80a16,16,0,0,1,22.62,0l80,80A16,16,0,0,1,224,120Z"/></symbol>
   <symbol id="ph-pencil-simple-fill" viewBox="0 0 256 256"><path fill="currentColor" d="M227.31,73.37,182.63,28.68a16,16,0,0,0-22.63,0L36.69,152A15.86,15.86,0,0,0,32,163.31V208a16,16,0,0,0,16,16H92.69A15.86,15.86,0,0,0,104,219.31L227.31,96a16,16,0,0,0,0-22.63ZM192,108.68,147.31,64l24-24L216,84.68Z"/></symbol>
   <symbol id="ph-calendar-blank-fill" viewBox="0 0 256 256"><path fill="currentColor" d="M208,32H184V24a8,8,0,0,0-16,0v8H88V24a8,8,0,0,0-16,0v8H48A16,16,0,0,0,32,48V208a16,16,0,0,0,16,16H208a16,16,0,0,0,16-16V48A16,16,0,0,0,208,32Zm0,48H48V48H72v8a8,8,0,0,0,16,0V48h80v8a8,8,0,0,0,16,0V48h24Z"/></symbol>
@@ -2275,7 +2334,15 @@
         <span data-i18n="vetToggle">睇醫生</span>
       </button>
       <div class="vet-section" id="vetSection" hidden>
-        <div class="vet-section-title" data-i18n="vetSectionTitle">睇醫生記錄</div>
+        <div class="vet-section-head">
+          <div class="vet-section-title" data-i18n="vetSectionTitle">睇醫生記錄</div>
+          <label class="vet-scan-btn" id="btnVetScan">
+            <svg class="ph" aria-hidden="true" focusable="false"><use href="#ph-receipt-fill"></use></svg>
+            <span data-i18n="vetScan">影收據讀字</span>
+            <input type="file" id="vetReceiptInput" accept="image/*" capture="environment">
+          </label>
+        </div>
+        <p class="vet-scan-hint" id="vetScanHint" role="status" aria-live="polite" hidden></p>
         <div class="vet-pair">
           <div class="form-group">
             <label for="vetClinic" data-i18n="vetClinic">診所名稱</label>
@@ -2778,6 +2845,18 @@
       vetCostMark: '$',
       vetNotes: '備注',
       vetNotesPh: '其他想記下的…',
+      vetScan: '影收據讀字',
+      vetScanWorking: '正在讀收據…',
+      vetScanProgress: '正在讀收據… {n}%',
+      vetScanDone: '已填進空白欄位，請再看一眼。',
+      vetScanKept: '這些欄位已經有字，沒有覆蓋。',
+      vetScanDateSame: '收據日期是 {date}。',
+      vetScanDateDiff: '收據日期是 {date}，和這天不同，沒有改動。',
+      vetScanDateNote: '收據日期：{date}（和這天的記錄不同）',
+      vetScanFail: '這張照片讀不到字。可以再拍清楚一點，或直接填寫。',
+      vetScanEmpty: '沒有讀到文字。可以再試一次，或直接填寫。',
+      vetScanStale: '日子換了，所以沒有填進這頁。',
+      vetScanNotesHeader: '收據文字：',
       vetDayBadge: '今日睇醫生',
       vetSummary: '睇醫生',
       vetFollowUpShort: '覆診 {date}',
@@ -2933,6 +3012,18 @@
       vetCostMark: '$',
       vetNotes: 'Notes',
       vetNotesPh: 'Anything else about this visit…',
+      vetScan: 'Scan receipt',
+      vetScanWorking: 'Reading the receipt…',
+      vetScanProgress: 'Reading the receipt… {n}%',
+      vetScanDone: 'Filled the empty fields. Have a look.',
+      vetScanKept: 'Those fields already had something, so they were left as they are.',
+      vetScanDateSame: 'Receipt date is {date}.',
+      vetScanDateDiff: 'Receipt date is {date}, which isn\'t this day, so the date stays.',
+      vetScanDateNote: 'Receipt date: {date} (different from this log)',
+      vetScanFail: 'Couldn\'t read this photo. A clearer one helps, or just type it in.',
+      vetScanEmpty: 'No words showed up. Try another photo, or type it in.',
+      vetScanStale: 'The day changed, so nothing was filled in.',
+      vetScanNotesHeader: 'Receipt text:',
       vetDayBadge: 'Vet visit today',
       vetSummary: 'Vet visit',
       vetFollowUpShort: 'Follow-up {date}',
@@ -3089,6 +3180,18 @@
       vetCostMark: '¥',
       vetNotes: '備考',
       vetNotesPh: 'その他、残しておきたいこと…',
+      vetScan: '領収書を読み取る',
+      vetScanWorking: '領収書を読んでいます…',
+      vetScanProgress: '領収書を読んでいます… {n}%',
+      vetScanDone: '空欄に入れました。よかったら確認してください。',
+      vetScanKept: 'すでに書いてあった欄は、そのままにしました。',
+      vetScanDateSame: '領収書の日付は {date} です。',
+      vetScanDateDiff: '領収書の日付は {date} で、この日とは違うので日付はそのままです。',
+      vetScanDateNote: '領収書の日付：{date}（この記録の日とは違います）',
+      vetScanFail: 'この写真から文字を読めませんでした。もう少しくはっきり撮るか、手で書いてください。',
+      vetScanEmpty: '文字が見つかりませんでした。もう一度試すか、手で書いてください。',
+      vetScanStale: '日付が変わったので、このページには入れていません。',
+      vetScanNotesHeader: '領収書の文字：',
       vetDayBadge: '今日は受診',
       vetSummary: '受診',
       vetFollowUpShort: '次回 {date}',
@@ -4735,7 +4838,249 @@
     if (cost) cost.value = v.cost != null ? String(v.cost) : '';
     if (notes) notes.value = v.notes || '';
     setVetToggle(!!v.on);
+    setVetScanHint('');
   }
+
+  /* vet-receipt-parse:start */
+  function normalizeReceiptText(raw) {
+    return String(raw || '')
+      .replace(/\u00a0/g, ' ')
+      .replace(/[０-９]/g, function (ch) { return String.fromCharCode(ch.charCodeAt(0) - 0xFF10 + 48); })
+      .replace(/[，、]/g, ',')
+      .replace(/．/g, '.')
+      .replace(/＄/g, '$')
+      .replace(/￥/g, '¥')
+      .replace(/[ \t]+\n/g, '\n')
+      .replace(/([一-龥ぁ-んァ-ヶー])[ \t]+(?=[一-龥ぁ-んァ-ヶー])/g, '$1');
+  }
+
+  function parseMoneyToken(raw, hasCurrency) {
+    const cleaned = String(raw || '').replace(/,/g, '');
+    if (!/^\d+(\.\d{1,2})?$/.test(cleaned)) return null;
+    const n = Number(cleaned);
+    if (!Number.isFinite(n) || n < 1 || n >= 1000000) return null;
+    const whole = cleaned.split('.')[0];
+    if (!hasCurrency && whole.length >= 8) return null;
+    if (!hasCurrency && cleaned.indexOf('.') < 0 && n >= 1900 && n <= 2099) return null;
+    return Math.round(n * 100) / 100;
+  }
+
+  function currencyAmounts(line) {
+    const out = [];
+    const re = /(?:HK\s*\$|HKD|港幣|港元|NT\s*\$|RMB|CNY|JPY|USD|¥|\$)\s*([0-9]{1,3}(?:,[0-9]{3})+(?:\.[0-9]{1,2})?|[0-9]+(?:\.[0-9]{1,2})?)|([0-9]{1,3}(?:,[0-9]{3})+(?:\.[0-9]{1,2})?|[0-9]+(?:\.[0-9]{1,2})?)\s*(?:円|元|圓|港幣|港元)/gi;
+    let m;
+    while ((m = re.exec(line))) {
+      const n = parseMoneyToken(m[1] || m[2], true);
+      if (n != null) out.push(n);
+    }
+    if (datesInLine(line).length) return out;
+    const loose = /([0-9]{1,3}(?:,[0-9]{3})+(?:\.[0-9]{1,2})?|[0-9]+\.[0-9]{2})/g;
+    while ((m = loose.exec(line))) {
+      const n = parseMoneyToken(m[1], true);
+      if (n != null) out.push(n);
+    }
+    return out;
+  }
+
+  function bareAmounts(line) {
+    const out = [];
+    const re = /([0-9]{1,3}(?:,[0-9]{3})+(?:\.[0-9]{1,2})?|[0-9]+(?:\.[0-9]{1,2})?)/g;
+    let m;
+    while ((m = re.exec(line))) {
+      const n = parseMoneyToken(m[1], false);
+      if (n != null) out.push(n);
+    }
+    return out;
+  }
+
+  function feeTier(line) {
+    if (/合計|總計|總額|总计|总额|税込|稅込|應付|应付|實收|实收|お会計|請求額/.test(line)) return 2;
+    if (/\btotal\b/i.test(line) && !/subtotal/i.test(line)) return 2;
+    if (/小計|小计|金額|金额|subtotal/i.test(line)) return 1;
+    return 0;
+  }
+
+  function lineAmounts(line, allowBare) {
+    const marked = currencyAmounts(line);
+    if (marked.length || !allowBare) return marked;
+    return bareAmounts(line);
+  }
+
+  function pickReceiptFee(lines) {
+    const groups = [[], [], []];
+    lines.forEach(function (line, i) {
+      const tier = feeTier(line);
+      let nums = lineAmounts(line, tier > 0);
+      let idx = i;
+      if (tier > 0 && !nums.length && i + 1 < lines.length) {
+        nums = lineAmounts(lines[i + 1], true);
+        if (nums.length) idx = i + 1;
+      }
+      nums.forEach(function (n) {
+        if (tier > 0) groups[tier].push({ value: n, idx: idx });
+        else groups[0].push({ value: n, idx: i });
+      });
+    });
+    const pool = groups[2].length ? groups[2] : (groups[1].length ? groups[1] : groups[0]);
+    if (!pool.length) return { fee: null, idx: -1 };
+    let best = pool[0];
+    pool.forEach(function (item) {
+      if (item.value >= best.value) best = item;
+    });
+    return { fee: best.value, idx: best.idx };
+  }
+
+  function considerReceiptDate(bucket, y, mo, d, follow) {
+    const iso = normalizeDateInput(y + '-' + pad2(Number(mo)) + '-' + pad2(Number(d)));
+    if (iso) bucket.push({ iso: iso, follow: !!follow });
+  }
+
+  function datesInLine(line) {
+    const found = [];
+    const follow = /覆診|次回|再診|follow-?up/i.test(line);
+    let m;
+    const re1 = /(20\d{2})\s*[年./\-]\s*(\d{1,2})\s*[月./\-]\s*(\d{1,2})/g;
+    while ((m = re1.exec(line))) considerReceiptDate(found, m[1], m[2], m[3], follow);
+    const re2 = /令和\s*(\d{1,2})\s*年\s*(\d{1,2})\s*月\s*(\d{1,2})/g;
+    while ((m = re2.exec(line))) considerReceiptDate(found, 2018 + Number(m[1]), m[2], m[3], follow);
+    const re3 = /(^|[^A-Za-z])R\.?\s*(\d{1,2})\s*[./\-年]\s*(\d{1,2})\s*[./\-月]\s*(\d{1,2})/g;
+    while ((m = re3.exec(line))) considerReceiptDate(found, 2018 + Number(m[2]), m[3], m[4], follow);
+    const re4 = /(^|[^\d])(\d{1,2})[\/\-.](\d{1,2})[\/\-.](20\d{2})(?!\d)/g;
+    while ((m = re4.exec(line))) {
+      const a = Number(m[2]);
+      const b = Number(m[3]);
+      const y = m[4];
+      if (a > 12 && b <= 12) considerReceiptDate(found, y, b, a, follow);
+      else if (b > 12 && a <= 12) considerReceiptDate(found, y, a, b, follow);
+      else considerReceiptDate(found, y, b, a, follow);
+    }
+    return found;
+  }
+
+  function findReceiptDate(lines) {
+    const all = [];
+    lines.forEach(function (line) {
+      datesInLine(line).forEach(function (item) { all.push(item); });
+    });
+    const preferred = all.filter(function (item) { return !item.follow; });
+    const pick = preferred[0] || all[0];
+    return pick ? pick.iso : '';
+  }
+
+  function badDoctorName(name) {
+    return !name || /診所|诊所|醫院|医院|病院|クリニック|Clinic|Hospital|中心|センター/.test(name);
+  }
+
+  function parseReceiptDoctor(lines) {
+    for (let i = 0; i < lines.length; i++) {
+      const line = lines[i];
+      let m = line.match(/Dr\.?\s+[A-Za-z][A-Za-z.'\-]*(?:\s+[A-Za-z][A-Za-z.'\-]*)?/i);
+      if (m && !badDoctorName(m[0])) return { name: m[0].replace(/\s+/g, ' ').trim().slice(0, 60), idx: i };
+      m = line.match(/(?:獣医師|獸醫師|兽医师|獸醫|兽医|醫生|医生)\s*[:：]?\s*([^\s,，。/|]{1,20})/);
+      if (m && !badDoctorName(m[1])) return { name: m[1].slice(0, 60), idx: i };
+      m = line.match(/([一-龥]{1,4})\s*(?:醫生|医生)/);
+      if (m && !/動物|宠物|寵物|本院|值班/.test(m[1]) && !badDoctorName(m[1])) {
+        return { name: (m[1] + '醫生').slice(0, 60), idx: i };
+      }
+      m = line.match(/(?:担当|擔當|主治)\s*[:：]?\s*([^\s,，。/|]{1,20})/);
+      if (m && !badDoctorName(m[1])) return { name: m[1].slice(0, 60), idx: i };
+      m = line.match(/([ァ-ヶー一-龥A-Za-z]{1,12})\s*先生/);
+      if (m && !badDoctorName(m[1]) && !/病院|醫院|医院|動物/.test(m[1])) {
+        return { name: (m[1] + '先生').slice(0, 60), idx: i };
+      }
+    }
+    return { name: '', idx: -1 };
+  }
+
+  const CLINIC_WORD_RE = /醫院|医院|診所|诊所|動物|动物|獸醫|兽医|ペット|病院|クリニック|Clinic|Hospital|\bVet\b/i;
+  const GENERIC_RECEIPT_RE = /^(收據|收據單|發票|領収書|領収証|領收書|Receipt|Invoice|診療明細書)$/i;
+
+  function cleanClinicLine(line) {
+    let s = line.replace(/\s*(?:電話|TEL|Tel|FAX|Fax|地址|住所|Address|〒).*$/i, '');
+    s = s.replace(/[|｜].*$/, '');
+    s = s.replace(/\s{2,}/g, ' ').trim();
+    return s.slice(0, 60);
+  }
+
+  function isClinicFallback(line) {
+    if (!line || line.length < 2 || line.length > 40) return false;
+    if (GENERIC_RECEIPT_RE.test(line.replace(/\s/g, ''))) return false;
+    if (feeTier(line) > 0) return false;
+    if (/^[\d\s$¥.,:：/|\-]+$/.test(line)) return false;
+    if (datesInLine(line).length && line.replace(/[0-9年月日./\-]/g, '').replace(/日期|領収日|発行日|診療日|Date/gi, '').trim().length < 2) return false;
+    if (/電話|TEL\b|FAX|地址|住所|〒|Address/i.test(line)) return false;
+    if (!/[A-Za-z\u3400-\u9FFF\u3040-\u30FF]/.test(line)) return false;
+    return true;
+  }
+
+  function parseReceiptClinic(lines) {
+    const limit = Math.min(lines.length, 8);
+    for (let i = 0; i < limit; i++) {
+      if (feeTier(lines[i]) > 0) continue;
+      if (CLINIC_WORD_RE.test(lines[i])) return { name: cleanClinicLine(lines[i]), idx: i };
+    }
+    const fallbackLimit = Math.min(lines.length, 6);
+    for (let i = 0; i < fallbackLimit; i++) {
+      if (isClinicFallback(lines[i])) return { name: cleanClinicLine(lines[i]), idx: i };
+    }
+    return { name: '', idx: -1 };
+  }
+
+  function isDateOnlyLine(line) {
+    if (!datesInLine(line).length) return false;
+    const stripped = line
+      .replace(/日期|領収日|発行日|診療日|Date|DATE|令和/gi, '')
+      .replace(/^R(?=\.?\d)/i, '')
+      .replace(/[0-9年月日./\-]/g, '')
+      .replace(/[:：\s]/g, '');
+    return stripped.length === 0;
+  }
+
+  function isPhoneOnlyLine(line) {
+    return /^(?:電話|TEL|Tel|FAX|Fax|phone|mobile)?\s*[:：]?\s*[\d\-()+\s]{6,}$/i.test(line);
+  }
+
+  function isCourtesyLine(line) {
+    return /^(謝謝|謝謝光臨|多謝|感謝|ありがとう|ありがとうございました|Thank you!?)$/i.test(line.replace(/\s/g, ''));
+  }
+
+  function parseVetReceipt(rawText) {
+    const lines = normalizeReceiptText(rawText).split(/\r?\n/).map(function (line) {
+      return line.trim();
+    }).filter(Boolean);
+    const clinic = parseReceiptClinic(lines);
+    const doctor = parseReceiptDoctor(lines);
+    const fee = pickReceiptFee(lines);
+    const date = findReceiptDate(lines);
+    const skip = {};
+    if (clinic.idx >= 0) skip[clinic.idx] = true;
+    if (doctor.idx >= 0 && lines[doctor.idx].length <= 24) skip[doctor.idx] = true;
+    if (fee.idx >= 0) skip[fee.idx] = true;
+    if (fee.idx > 0 && feeTier(lines[fee.idx - 1]) > 0 && !lineAmounts(lines[fee.idx - 1], true).length) {
+      skip[fee.idx - 1] = true;
+    }
+    const kept = [];
+    lines.forEach(function (line, i) {
+      if (skip[i]) return;
+      if (line.length < 2) return;
+      if (/^[.\-_=~·•\s]+$/.test(line)) return;
+      if (isDateOnlyLine(line) || isPhoneOnlyLine(line) || isCourtesyLine(line)) return;
+      if (GENERIC_RECEIPT_RE.test(line.replace(/\s/g, ''))) return;
+      kept.push(line);
+    });
+    let leftover = kept.join('\n').trim();
+    if (leftover.length > 280) {
+      leftover = leftover.slice(0, 280).replace(/\s+\S*$/, '').trim() + '…';
+    }
+    return {
+      clinic: clinic.name,
+      doctor: doctor.name,
+      fee: fee.fee,
+      date: date,
+      leftover: leftover
+    };
+  }
+  /* vet-receipt-parse:end */
 
   function readVetFromForm() {
     const btn = document.getElementById('btnVetToggle');
@@ -4749,6 +5094,246 @@
       cost: (document.getElementById('vetCost') || {}).value,
       notes: (document.getElementById('vetNotes') || {}).value
     });
+  }
+
+  let vetTesseractPromise = null;
+  let vetOcrWorker = null;
+  let vetOcrLang = '';
+  let vetScanLive = false;
+  let vetScanSeq = 0;
+  let vetScanShownProgress = -1;
+
+  function setVetScanHint(message, isError) {
+    const el = document.getElementById('vetScanHint');
+    if (!el) return;
+    if (!message) {
+      el.hidden = true;
+      el.textContent = '';
+      el.classList.remove('is-error');
+      return;
+    }
+    el.hidden = false;
+    el.textContent = message;
+    el.classList.toggle('is-error', !!isError);
+  }
+
+  function setVetScanBusy(busy) {
+    const btn = document.getElementById('btnVetScan');
+    const input = document.getElementById('vetReceiptInput');
+    if (btn) {
+      btn.classList.toggle('is-busy', !!busy);
+      btn.setAttribute('aria-busy', busy ? 'true' : 'false');
+    }
+    if (input) input.disabled = !!busy;
+  }
+
+  function vetOcrLangs() {
+    return currentLang() === 'ja' ? 'jpn+chi_tra+eng' : 'chi_tra+eng';
+  }
+
+  function onVetOcrLog(m) {
+    if (!vetScanLive || !m) return;
+    if (m.status === 'recognizing text') {
+      const n = Math.max(0, Math.min(100, Math.round((m.progress || 0) * 100)));
+      const bucket = n >= 100 ? 100 : Math.floor(n / 10) * 10;
+      if (bucket === vetScanShownProgress) return;
+      vetScanShownProgress = bucket;
+      setVetScanHint(tf('vetScanProgress', { n: bucket }), false);
+      return;
+    }
+    if (vetScanShownProgress === -2) return;
+    vetScanShownProgress = -2;
+    setVetScanHint(t('vetScanWorking'), false);
+  }
+
+  function loadTesseract() {
+    if (window.Tesseract && typeof window.Tesseract.createWorker === 'function') {
+      return Promise.resolve(window.Tesseract);
+    }
+    if (vetTesseractPromise) return vetTesseractPromise;
+    vetTesseractPromise = new Promise(function (resolve, reject) {
+      const s = document.createElement('script');
+      s.src = 'https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js';
+      s.async = true;
+      s.onload = function () {
+        if (window.Tesseract && typeof window.Tesseract.createWorker === 'function') resolve(window.Tesseract);
+        else {
+          vetTesseractPromise = null;
+          reject(new Error('tesseract'));
+        }
+      };
+      s.onerror = function () {
+        vetTesseractPromise = null;
+        reject(new Error('tesseract'));
+      };
+      document.head.appendChild(s);
+    });
+    return vetTesseractPromise;
+  }
+
+  async function getVetOcrWorker() {
+    const lang = vetOcrLangs();
+    if (vetOcrWorker && vetOcrLang === lang) return vetOcrWorker;
+    if (vetOcrWorker) {
+      const old = vetOcrWorker;
+      vetOcrWorker = null;
+      vetOcrLang = '';
+      try { await old.terminate(); } catch (err) {}
+    }
+    const TesseractLib = await loadTesseract();
+    const worker = await TesseractLib.createWorker(lang, 1, {
+      logger: function (m) { onVetOcrLog(m); }
+    });
+    try {
+      await worker.setParameters({ tessedit_pageseg_mode: '6' });
+    } catch (err) {}
+    vetOcrWorker = worker;
+    vetOcrLang = lang;
+    return worker;
+  }
+
+  function isReceiptImage(file) {
+    if (!file) return false;
+    if (file.type && file.type.indexOf('image/') === 0) return true;
+    return /\.(jpe?g|png|gif|webp|heic|heif|bmp)$/i.test(file.name || '');
+  }
+
+  function receiptFileToCanvas(file) {
+    return new Promise(function (resolve, reject) {
+      const url = URL.createObjectURL(file);
+      const img = new Image();
+      img.onload = function () {
+        try {
+          const maxEdge = 1800;
+          let w = img.naturalWidth || img.width;
+          let h = img.naturalHeight || img.height;
+          if (!w || !h) throw new Error('size');
+          const scale = Math.min(1, maxEdge / Math.max(w, h));
+          w = Math.max(1, Math.round(w * scale));
+          h = Math.max(1, Math.round(h * scale));
+          const canvas = document.createElement('canvas');
+          canvas.width = w;
+          canvas.height = h;
+          const ctx = canvas.getContext('2d');
+          ctx.fillStyle = '#ffffff';
+          ctx.fillRect(0, 0, w, h);
+          ctx.drawImage(img, 0, 0, w, h);
+          resolve(canvas);
+        } catch (err) {
+          reject(err);
+        } finally {
+          URL.revokeObjectURL(url);
+        }
+      };
+      img.onerror = function () {
+        URL.revokeObjectURL(url);
+        reject(new Error('image'));
+      };
+      img.src = url;
+    });
+  }
+
+  function releaseCanvas(canvas) {
+    if (!canvas) return;
+    canvas.width = 0;
+    canvas.height = 0;
+  }
+
+  function appendReceiptNotes(current, body) {
+    const header = t('vetScanNotesHeader');
+    const block = String(body || '').trim();
+    if (!block) return String(current || '');
+    const piece = header + '\n' + block;
+    const cur = String(current || '').replace(/\s+$/g, '');
+    if (!cur) return piece.slice(0, 500);
+    if (cur.indexOf(piece) !== -1) return cur.slice(0, 500);
+    return (cur + '\n\n' + piece).slice(0, 500);
+  }
+
+  function fieldEmpty(el) {
+    return !el || !String(el.value || '').trim();
+  }
+
+  function applyVetReceipt(parsed) {
+    const clinicEl = document.getElementById('vetClinic');
+    const doctorEl = document.getElementById('vetDoctor');
+    const costEl = document.getElementById('vetCost');
+    const notesEl = document.getElementById('vetNotes');
+    let changed = false;
+    if (fieldEmpty(clinicEl) && parsed.clinic) {
+      clinicEl.value = parsed.clinic;
+      changed = true;
+    }
+    if (fieldEmpty(doctorEl) && parsed.doctor) {
+      doctorEl.value = parsed.doctor;
+      changed = true;
+    }
+    if (fieldEmpty(costEl) && parsed.fee != null) {
+      costEl.value = String(parsed.fee);
+      changed = true;
+    }
+    const logDate = toDateKey(viewDate);
+    const dateDiffers = !!(parsed.date && parsed.date !== logDate);
+    const notesBits = [];
+    if (dateDiffers) notesBits.push(tf('vetScanDateNote', { date: formatIsoDay(parsed.date) || parsed.date }));
+    if (parsed.leftover) notesBits.push(parsed.leftover);
+    if (notesEl && notesBits.length) {
+      const before = notesEl.value;
+      notesEl.value = appendReceiptNotes(before, notesBits.join('\n'));
+      if (notesEl.value !== before) changed = true;
+    }
+    const shown = parsed.date ? (formatIsoDay(parsed.date) || parsed.date) : '';
+    const dateHint = shown ? tf(dateDiffers ? 'vetScanDateDiff' : 'vetScanDateSame', { date: shown }) : '';
+    const recognized = !!(parsed.clinic || parsed.doctor || parsed.fee != null || parsed.date || parsed.leftover);
+    if (!recognized) {
+      setVetScanHint(t('vetScanEmpty'), true);
+      return;
+    }
+    const lead = changed ? t('vetScanDone') : t('vetScanKept');
+    setVetScanHint(dateHint ? (lead + ' ' + dateHint) : lead, false);
+  }
+
+  async function onVetReceiptChosen(file) {
+    const seq = ++vetScanSeq;
+    const dayKey = toDateKey(viewDate);
+    setVetScanBusy(true);
+    vetScanLive = true;
+    vetScanShownProgress = -1;
+    setVetScanHint(t('vetScanWorking'), false);
+    let canvas = null;
+    try {
+      if (!isReceiptImage(file)) throw new Error('image');
+      canvas = await receiptFileToCanvas(file);
+      if (seq !== vetScanSeq) return;
+      const worker = await getVetOcrWorker();
+      if (seq !== vetScanSeq) return;
+      const result = await worker.recognize(canvas);
+      if (seq !== vetScanSeq) return;
+      vetScanLive = false;
+      if (toDateKey(viewDate) !== dayKey) {
+        setVetScanHint(t('vetScanStale'), true);
+        return;
+      }
+      const text = (result && result.data && result.data.text) || '';
+      if (!String(text).trim()) {
+        setVetScanHint(t('vetScanEmpty'), true);
+        return;
+      }
+      applyVetReceipt(parseVetReceipt(text));
+    } catch (err) {
+      if (seq !== vetScanSeq) return;
+      vetScanLive = false;
+      setVetScanHint(t('vetScanFail'), true);
+    } finally {
+      releaseCanvas(canvas);
+      canvas = null;
+      if (seq === vetScanSeq) {
+        vetScanLive = false;
+        setVetScanBusy(false);
+        const input = document.getElementById('vetReceiptInput');
+        if (input) input.value = '';
+      }
+    }
   }
 
   function renderLogHeader() {
@@ -5376,6 +5961,11 @@
   document.getElementById('btnVetToggle').addEventListener('click', () => {
     const btn = document.getElementById('btnVetToggle');
     setVetToggle(!(btn && btn.getAttribute('aria-pressed') === 'true'));
+  });
+  document.getElementById('vetReceiptInput').addEventListener('change', function (e) {
+    const file = e.target.files && e.target.files[0];
+    if (!file) return;
+    onVetReceiptChosen(file);
   });
 
   // Avatar per active rabbit (picker shared; change from 今日封面)
