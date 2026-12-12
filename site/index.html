@@ -949,7 +949,8 @@
   .vet-section-head .vet-section-title { margin-bottom: 0; min-width: 0; }
   /* Same pill as .vet-toggle, on the card's beige so it stays visible. The file
      input covers the pill so iPhone Safari gets a real tap (display:none inputs
-     often refuse to open the camera). */
+     often refuse to open). Leave off the capture attribute: with it, iPhone
+     opens the camera and hides Photo Library and Files. */
   .vet-scan-btn {
     position: relative;
     display: inline-flex;
@@ -2339,7 +2340,7 @@
           <label class="vet-scan-btn" id="btnVetScan">
             <svg class="ph" aria-hidden="true" focusable="false"><use href="#ph-receipt-fill"></use></svg>
             <span data-i18n="vetScan">影收據讀字</span>
-            <input type="file" id="vetReceiptInput" accept="image/*" capture="environment">
+            <input type="file" id="vetReceiptInput" accept="image/*">
           </label>
         </div>
         <p class="vet-scan-hint" id="vetScanHint" role="status" aria-live="polite" hidden></p>
