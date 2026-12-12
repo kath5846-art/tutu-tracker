@@ -2,6 +2,8 @@
 
 高齡兔子（與小動物）的每日觀察記錄 Web App（侘寂風格 UI）。**目前對外展示與 GitHub Pages 上線的是單檔 HTML Demo**（[`site/index.html`](./site/index.html)），含登入、首頁預覽、多語系、字級、多兔切換與完整 Tracker 畫面。
 
+線上 Demo 包含就診收據的裝置端辨識。
+
 舊版 **Vite + React + TypeScript** 原始碼仍保留在 [`src/`](./src/)（可選 Supabase 後端），供日後接回正式後端；**Pages 不再建置 React**。
 
 ---
